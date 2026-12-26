@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icon.png" width="112" alt="Codex 额度小组件图标">
+  <img src="assets/icon.png" width="112" alt="Codex 额度小组件图标">
 </p>
 
 <h1 align="center">Codex 额度刷新小组件（QuotaRefreshReminder）</h1>
@@ -28,7 +28,7 @@
 - iOS 风格磨砂圆角卡片、白字高对比字体，三项倒计时统一字号，跨天显示为 `Xd HH:mm`（如 `6d 16:52`）。
 - 5 小时、周额度右侧圆环显示 **Codex 真实剩余额度百分比**；dot 无法自动获取额度，明确标注「手动填写」。
 
-![主卡片视图](preview.png)
+![主卡片视图](assets/preview.png)
 
 ### 超窄迷你横条模式
 
@@ -36,11 +36,11 @@
 - 横条内 5 小时与周额度标题旁同步显示剩余额度百分比；「向下箭头」展开回卡片。
 - **支持按住横条任意位置（包括数字区域）拖动**，移动超过阈值判为拖动；原地轻点一下打开对应额度的修改窗口。
 
-![迷你横条模式](mini-strip-preview.png)
+![迷你横条模式](assets/mini-strip-preview.png)
 
 ### 设置面板
 
-![设置面板](settings-preview.png)
+![设置面板](assets/settings-preview.png)
 
 ## 功能特性
 
@@ -123,12 +123,13 @@ $sxref = "/reference:$fw\System.Xml.dll"
 
 ```text
 QuotaRefreshReminder/
-├── icon.png                 # 应用图标原图（512×512，README 展示用）
+├── assets/                  # 图标与 README 预览图（根目录保持简洁）
+│   ├── icon.png             # 应用图标原图（512×512）
+│   ├── preview.png          # 主卡片预览图
+│   ├── mini-strip-preview.png # 超窄横条预览图
+│   └── settings-preview.png # 设置面板预览图
 ├── QuotaWidget.exe          # 可直接双击运行的单文件产物
 ├── build.ps1                # 一键编译脚本（内嵌 MainWindow.xaml 与 app.ico）
-├── preview.png              # 主卡片预览图
-├── mini-strip-preview.png   # 超窄横条预览图
-├── settings-preview.png     # 设置面板预览图
 ├── src/
 │   ├── app.ico              # 多尺寸应用与托盘图标（16~256px）
 │   ├── MainWindow.xaml      # 卡片、横条、编辑面板与设置面板 XAML
