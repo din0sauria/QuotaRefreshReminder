@@ -33,11 +33,11 @@
 
 ### 三类额度与刷新规则
 
-| 额度 | 刷新规则 | 默认刷新时间 | 到期行为 | 颜色标识 |
-| --- | --- | --- | --- | --- |
-| 5 小时额度 | 每 5 小时刷新（同步 Codex 后以服务端重置时刻为准） | 当前时间 +5 小时 | 到期按 5 小时周期滚动 | 蓝 |
-| 周额度 | 每周固定时刻刷新（同步 Codex 后以服务端重置时刻为准） | 下周一 08:00 | 到期按 7 天周期顺延 | 紫 |
-| dot 额度 | 每日固定时刻刷新 | 次日 00:00 | 每日按设定时刻顺延 | 橙 |
+| 额度     | 刷新规则                           | 默认刷新时间     | 到期行为         | 颜色标识 |
+| ------ | ------------------------------ | ---------- | ------------ | ---- |
+| 5 小时额度 | 每 5 小时刷新（同步 Codex 后以服务端重置时刻为准） | 当前时间 +5 小时 | 到期按 5 小时周期滚动 | 蓝    |
+| 周额度    | 每周固定时刻刷新（同步 Codex 后以服务端重置时刻为准） | 下周一 08:00  | 到期按 7 天周期顺延  | 紫    |
+| dot 额度 | 每日固定时刻刷新                       | 次日 00:00   | 每日按设定时刻顺延    | 橙    |
 
 - **手动填写刷新时间或剩余时间**：点击卡片或「编辑」打开编辑面板。
   - 按剩余时间：填写天/时/分（支持滚轮、方向键、快捷时长），实时预览刷新时刻。
@@ -76,32 +76,6 @@
 - 顶部图钉图标切换窗口置顶（开启时图标变蓝）；月亮图标切换深色 / 浅色磨砂；设置中滑杆调节磨砂不透明度。
 - 右键卡片或托盘图标：快速修改额度、重开周期、切换迷你横条、切换窗口置顶、锁定鼠标穿透、开机自启、手动同步 Codex、退出等。
 - 点右上角 `×` 或横条 `-` 只是隐藏到系统托盘继续计时；双击托盘图标重新显示，真正退出请右键托盘菜单选「退出」。
-
-## 磨砂玻璃与圆角实现说明
-
-当 Windows 11 系统设置关闭「透明效果」（`EnableTransparency=0`）时，原生 Acrylic / Mica 会退化为纯色，而本小组件不修改用户任何系统设置：
-
-1. 使用 `AllowsTransparency=True` 无边框分层窗口，背景磨砂图通过 **`RootBorder.Background` 的 `ImageBrush`** 绘制——由 WPF `Border` 原生按 `CornerRadius="24"` 路径裁剪填充，从机制上保证展开/收起瞬间也不会闪出直角或露角。
-2. 抓屏瞬间临时调用 `SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE)` 排除自身（完成后立即恢复 `WDA_NONE`），截取小组件正下方的真实桌面画面。
-3. 后台线程做降采样 + 三次可分离盒式模糊（近似高斯）+ iOS 色罩饱和度增强，并按当前窗口像素尺寸和圆角半径做 GDI+ 抗锯齿 Alpha 烘焙。
-4. 尺寸变化瞬间先用缓存桌面原图按新尺寸立即重绘（不切抓屏标志，避免与缩放同帧触发 DWM 重排），窗口稳定后再异步抓屏更新真实背景。
-
-## 参考的开源方案与资料
-
-实时接口选型与浮窗交互参考了以下公开资料与开源项目：
-
-- Codex `app-server` `account/rateLimits/read` 协议与用法：
-  - <https://ianlpaterson.com/blog/tracking-claude-codex-gemini-quotas-from-one-script/>
-  - <https://pikori.io/blog/claude-code-codex-limits/>
-  - `code-agent-orchestrator`（<https://github.com/QuillDawg/code-agent-orchestrator>，`docs/agent-cli-integration.md`）
-- Codex 额度窗口规则（Plus/Business 含 5h + 周窗口，Pro 及以上仅周窗口）：
-  - <https://meowdoro.com/guides/codex-usage-limits.html>
-  - <https://aq.dev/guides/codex-usage-limits-explained/>
-- 桌面浮窗与额度监控展示参考：
-  - `claude-usage-widget`（<https://pypi.org/project/claude-usage-widget/>）
-  - `CodexQuotaMonitor`（<https://blog.csdn.net/qq_43320208/article/details/162154235>）
-  - `quota-monitor`（<https://pypi.org/project/quota-monitor/>）
-  - `usage-bars`（<https://github.com/pepperonas/usage-bars>）
 
 ## 从源码构建与运行测试
 
@@ -159,6 +133,18 @@ QuotaRefreshReminder/
 
 - 小组件自身的代码不读取 Codex 的 `auth.json`，登录与 token 刷新完全交给本机 `codex app-server` 进程处理。
 - 配置与倒计时数据仅保存在本机 `%AppData%\QuotaRefreshReminder\settings.json`，不上传到任何第三方服务器。
+
+## 参考资料
+
+实时接口选型与浮窗交互参考了以下公开资料：
+
+- Codex `app-server` `account/rateLimits/read` 协议与用法：
+  - <https://ianlpaterson.com/blog/tracking-claude-codex-gemini-quotas-from-one-script/>
+  - <https://pikori.io/blog/claude-code-codex-limits/>
+  - `code-agent-orchestrator`（<https://github.com/QuillDawg/code-agent-orchestrator>，`docs/agent-cli-integration.md`）
+- Codex 额度窗口规则（Plus/Business 含 5h + 周窗口，Pro 及以上仅周窗口）：
+  - <https://meowdoro.com/guides/codex-usage-limits.html>
+  - <https://aq.dev/guides/codex-usage-limits-explained/>
 
 ## License
 
