@@ -1,0 +1,13 @@
+# Build & IDE artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Temp / OS files
+*.tmp
+*.log
+Thumbs.db
+Desktop.ini
+__pycache__/
