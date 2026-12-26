@@ -8,6 +8,19 @@
 
 单文件免安装（`QuotaWidget.exe` 约 320 KB），基于 Windows 自带 .NET Framework + WPF 编译，无需安装 .NET SDK 或额外运行库。支持 5 小时额度、周额度与 dot 每日额度倒计时，每分钟静默拉取 Codex 实时刷新时间与剩余额度百分比。
 
+## 安装与运行
+
+1. **下载**：在 GitHub 仓库下载源码压缩包解压，或用 git 克隆：
+   ```powershell
+   git clone https://github.com/din0sauria/QuotaRefreshReminder.git
+   ```
+2. **运行**：直接双击目录里的 **`QuotaWidget.exe`** 即可使用（无需安装任何运行库）。默认出现在屏幕右上角，并自动读取本机 Codex 额度。
+3. **（可选）重新编译**：修改源码后在 PowerShell 执行下面一行即可重新生成并启动 `QuotaWidget.exe`（用系统自带编译器，无需装 Visual Studio）：
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\build.ps1 -Run
+   ```
+- 提示：点右上角 `×` 只是隐藏到系统托盘继续计时，右键托盘图标可重新显示或彻底退出。
+
 ## 界面预览
 
 ### 主卡片视图
